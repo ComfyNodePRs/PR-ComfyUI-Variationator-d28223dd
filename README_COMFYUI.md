@@ -1,6 +1,20 @@
-# Prompt Orchestration Nodes for ComfyUI
+# ComfyUI Variationator - Prompt Orchestration Nodes
 
 Advanced prompt manipulation system integrated into ComfyUI workflows. Control lighting, style, and variations with precision using 20 pre-defined modifiers and unlimited transformations.
+
+🔗 **GitHub Repository**: https://github.com/MushroomFleet/ComfyUI-Variationator
+
+---
+
+## 📦 Installation
+
+```bash
+cd ComfyUI/custom_nodes
+git clone https://github.com/MushroomFleet/ComfyUI-Variationator.git
+# Restart ComfyUI
+```
+
+See [INSTALLATION.md](INSTALLATION.md) for detailed installation instructions and troubleshooting.
 
 ---
 
@@ -500,6 +514,7 @@ See the `example_workflows/` folder for:
 ## 📝 Version Info
 
 - **Version**: 1.0.0
+- **Repository**: https://github.com/MushroomFleet/ComfyUI-Variationator
 - **ComfyUI Compatibility**: Latest version
 - **Python**: 3.7+
 - **Dependencies**: None (stdlib only)
@@ -532,7 +547,15 @@ MIT License - Free for commercial and personal use
 ---
 
 **Need Help?**  
-Check `INSTALLATION.md` for setup issues or the core `README.md` for modifier details.
+- Check [INSTALLATION.md](INSTALLATION.md) for setup issues
+- See [README.md](README.md) for full API documentation
+- Open an issue on GitHub: https://github.com/MushroomFleet/ComfyUI-Variationator
 
 **Ready to use?**  
 Start with the Lighting Modifier node and modifier #7 (golden hour)! 🌅
+
+---
+
+## Citation
+
+https://github.com/MushroomFleet/ComfyUI-Variationator

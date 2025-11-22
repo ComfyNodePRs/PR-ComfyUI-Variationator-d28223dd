@@ -1,6 +1,10 @@
-# Image Prompt Orchestration System
+# ComfyUI Variationator
 
-A powerful Python system for automating image prompt variations with 20 plug-and-play lighting modifiers and unlimited style transformations.
+**Advanced Prompt Orchestration Custom Nodes for ComfyUI**
+
+A powerful ComfyUI custom node package for automating image prompt variations with 20 plug-and-play lighting modifiers and unlimited style transformations.
+
+🔗 **GitHub Repository**: https://github.com/MushroomFleet/ComfyUI-Variationator
 
 ## Features
 
@@ -16,10 +20,22 @@ A powerful Python system for automating image prompt variations with 20 plug-and
 
 ## Quick Start
 
-### Installation
+### Installation for ComfyUI
 
 ```bash
-# No external dependencies required - uses Python standard library
+cd ComfyUI/custom_nodes
+git clone https://github.com/MushroomFleet/ComfyUI-Variationator.git
+# Restart ComfyUI - nodes will appear under "Prompt Orchestration" category
+```
+
+For detailed installation instructions, see [INSTALLATION.md](INSTALLATION.md).
+
+For ComfyUI-specific usage guide, see [README_COMFYUI.md](README_COMFYUI.md).
+
+### Python API Usage
+
+```bash
+# The core engine can also be used standalone
 python prompt_orchestrator.py  # Run demo
 ```
 
@@ -603,19 +619,40 @@ result = orchestrator.create_custom_pipeline(base, [custom_combo, ...])
 
 ---
 
+## ComfyUI Integration
+
+This package provides 9 custom nodes for ComfyUI:
+1. **Lighting Modifier (Single)** - Apply precise lighting to prompts
+2. **Batch Variation Generator** - Generate multiple variations at once
+3. **Style Transform** - Apply artistic styles
+4. **Smart Variation (NLP)** - Natural language prompt modification
+5. **Preset Collection** - Optimized modifier sets
+6. **Modifier Info** - Display modifier information
+7. **Prompt Combiner** - Merge text inputs
+8. **Random Modifier** - Apply random modifiers with seed control
+9. **Multi-Style Layer** - Layer multiple styles
+
+See [README_COMFYUI.md](README_COMFYUI.md) for detailed ComfyUI usage.
+
+---
+
 ## License
 
 MIT License - Free for commercial and personal use
 
 ## Support
 
-For issues or feature requests, please provide:
-1. Your base prompt
-2. Desired modifier/transformation
-3. Expected vs actual output
+For issues or feature requests, please open an issue on GitHub:
+https://github.com/MushroomFleet/ComfyUI-Variationator
 
 ---
 
 ## Version History
 
-- **v1.0** - Initial release with 20 modifiers, style system, batch processing, CLI
+- **v1.0.0** - Initial release with 20 modifiers, style system, batch processing, CLI, and 9 ComfyUI nodes
+
+---
+
+## Citation
+
+https://github.com/MushroomFleet/ComfyUI-Variationator

@@ -1,20 +1,31 @@
 # ComfyUI Installation Guide - Prompt Orchestration Nodes
 
+**Repository**: https://github.com/MushroomFleet/ComfyUI-Variationator
+
+---
+
 ## Quick Installation
 
-### Method 1: Manual Installation (Recommended)
+### Method 1: Git Clone (Recommended)
 
-1. **Locate your ComfyUI custom_nodes directory**
-   ```
-   ComfyUI/
-   └── custom_nodes/
-       └── (install here)
-   ```
+```bash
+cd ComfyUI/custom_nodes
+git clone https://github.com/MushroomFleet/ComfyUI-Variationator.git
+# Restart ComfyUI
+```
 
-2. **Copy the entire `comfyui_nodes` folder**
+The nodes will appear under "Prompt Orchestration" category.
+
+### Method 2: Manual Installation
+
+1. **Download the repository**
+   - Download ZIP from https://github.com/MushroomFleet/ComfyUI-Variationator
+   - Or clone locally and copy the folder
+
+2. **Copy to ComfyUI**
    ```bash
    # Copy the entire folder to ComfyUI/custom_nodes/
-   cp -r comfyui_nodes ComfyUI/custom_nodes/comfyui_prompt_orchestration
+   cp -r ComfyUI-Variationator ComfyUI/custom_nodes/
    ```
 
 3. **Restart ComfyUI**
@@ -22,19 +33,11 @@
    - Look for the loading message in console
    - Nodes will appear under "Prompt Orchestration" category
 
-### Method 2: Git Clone (If using Git)
-
-```bash
-cd ComfyUI/custom_nodes
-git clone <your-repo-url> comfyui_prompt_orchestration
-# Or manually copy the folder
-```
-
 ### Method 3: Symlink (For Development)
 
 ```bash
 cd ComfyUI/custom_nodes
-ln -s /path/to/comfyui_nodes comfyui_prompt_orchestration
+ln -s /path/to/ComfyUI-Variationator ComfyUI-Variationator
 ```
 
 ---
@@ -46,12 +49,14 @@ After installation, your structure should look like:
 ```
 ComfyUI/
 └── custom_nodes/
-    └── comfyui_prompt_orchestration/
+    └── ComfyUI-Variationator/
         ├── __init__.py
         ├── prompt_orchestration_nodes.py
         ├── prompt_orchestrator.py
         ├── batch_processor.py
-        └── README_COMFYUI.md
+        ├── README.md
+        ├── README_COMFYUI.md
+        └── INSTALLATION.md
 ```
 
 ---
@@ -126,7 +131,7 @@ In ComfyUI:
 To remove the nodes:
 
 ```bash
-rm -rf ComfyUI/custom_nodes/comfyui_prompt_orchestration
+rm -rf ComfyUI/custom_nodes/ComfyUI-Variationator
 ```
 
 Then restart ComfyUI.
@@ -149,15 +154,23 @@ To update to a new version:
 ### Windows
 
 ```batch
-# Copy command
-xcopy /E /I comfyui_nodes "C:\path\to\ComfyUI\custom_nodes\comfyui_prompt_orchestration"
+# Git clone
+cd C:\path\to\ComfyUI\custom_nodes
+git clone https://github.com/MushroomFleet/ComfyUI-Variationator.git
+
+# Or manual copy
+xcopy /E /I ComfyUI-Variationator "C:\path\to\ComfyUI\custom_nodes\ComfyUI-Variationator"
 ```
 
 ### macOS / Linux
 
 ```bash
-# Copy command
-cp -r comfyui_nodes ~/ComfyUI/custom_nodes/comfyui_prompt_orchestration
+# Git clone
+cd ~/ComfyUI/custom_nodes
+git clone https://github.com/MushroomFleet/ComfyUI-Variationator.git
+
+# Or manual copy
+cp -r ComfyUI-Variationator ~/ComfyUI/custom_nodes/
 ```
 
 ---
@@ -194,6 +207,7 @@ If you encounter issues:
 2. Verify file structure matches expected layout
 3. Ensure Python version compatibility
 4. Check file permissions
+5. Open an issue on GitHub: https://github.com/MushroomFleet/ComfyUI-Variationator
 
 ---
 
@@ -211,3 +225,9 @@ If you encounter issues:
 If you see the nodes in your ComfyUI interface under "Prompt Orchestration", you're ready to go! 🎉
 
 Check `README_COMFYUI.md` for detailed usage instructions and examples.
+
+---
+
+## Citation
+
+https://github.com/MushroomFleet/ComfyUI-Variationator
