@@ -1,679 +1,477 @@
 # ComfyUI Variationator
 
-**Advanced Prompt Orchestration Custom Nodes for ComfyUI**
+**Advanced Multi-Dimensional Prompt Variation System for ComfyUI**
 
-A powerful ComfyUI custom node package for automating image prompt variations with 20 plug-and-play lighting modifiers and unlimited style transformations.
+[![Version](https://img.shields.io/badge/version-2.0.0-blue.svg)](https://github.com/MushroomFleet/ComfyUI-Variationator)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-🔗 **GitHub Repository**: https://github.com/MushroomFleet/ComfyUI-Variationator
-
-## Features
-
-- **20 Pre-defined Lighting Modifiers** (anchor-agnostic, DRY/WET categories)
-- **Style Transformation Engine** with 10+ built-in templates
-- **Batch Processing** for multiple prompts
-- **Smart Variation** with natural language intents
-- **Multiple Export Formats** (JSON, CSV, TXT)
-- **CLI Interface** for quick automation
-- **Preset Collections** for common use cases
+Transform your prompts across 11 variation dimensions with 220 pre-defined modifiers and 18 custom ComfyUI nodes.
 
 ---
 
-## Quick Start
+## 🎯 What is Variationator?
 
-### Installation for ComfyUI
+Variationator is a comprehensive prompt orchestration system for ComfyUI that enables you to create controlled, diverse variations of your prompts across multiple dimensions:
+
+- 🎨 **220 Pre-defined Modifiers** - Expertly crafted variations across 11 dimensions
+- 🔧 **18 Custom Nodes** - From single modifiers to batch generation
+- 🚀 **Zero Dependencies** - Works immediately after installation
+- 📚 **Fully Documented** - Complete reference for all modifiers and nodes
+
+---
+
+## ✨ Key Features
+
+### 11 Variation Dimensions
+
+Each dimension contains 20 carefully designed modifiers (20 × 11 = 220 total):
+
+| Dimension | Description | Modifiers |
+|-----------|-------------|-----------|
+| **Lighting** | Time of day, lighting conditions | Sunrise, Golden Hour, Blue Hour, Night (DRY/WET) |
+| **Seasonal** | Four seasons with atmospheric variations | Spring bloom, Summer heat, Autumn colors, Winter frost |
+| **Location** | Environmental settings | Urban, Rural, Interior, Coastal, Desert, Mountain |
+| **Weather** | Atmospheric conditions | Clear, Cloudy, Rain, Snow, Fog, Storm |
+| **Mood** | Emotional and atmospheric tone | Energetic, Calm, Mysterious, Luxurious, Epic |
+| **Camera** | Photography techniques | Lens types, Angles, Shot types, Depth of field |
+| **Color Grading** | Color palettes and tonal adjustments | Warm, Cool, Desaturated, Vibrant, Cinematic |
+| **Action** | Dynamic states and contexts | Motion, Scenarios, Interactions, Presentations |
+| **Era** | Time periods and historical contexts | 1920s-1990s, Modern, Futuristic, Steampunk |
+| **Detail** | Detail levels and focus control | Ultra-detailed, Soft, Minimalist, Photorealistic |
+| **Composition** | Framing and compositional techniques | Rule of thirds, Symmetry, Negative space |
+
+### 18 ComfyUI Nodes
+
+**Single Modifier Nodes (11)** - One for each dimension
+- Apply precise modifiers with ID control (1-20)
+- Append or replace mode
+- Mix and match across dimensions
+
+**Style Nodes (2)**
+- Style Transform - 10+ built-in styles + custom
+- Multi-Style Layer - Stack up to 3 styles
+
+**Batch Nodes (2)**
+- Batch Variation Generator - Up to 10 variations
+- Preset Collection - Optimized sets (commercial, artistic, etc.)
+
+**Utility Nodes (4)**
+- Modifier Info - Look up modifier details
+- Prompt Combiner - Join text segments
+- Random Modifier - Seed-controlled randomization
+- Smart Variation (NLP) - Natural language control
+
+---
+
+## 📦 Installation
+
+### Method 1: ComfyUI Manager (Recommended)
+
+1. Open ComfyUI Manager
+2. Search for "Variationator"
+3. Click Install
+4. Restart ComfyUI
+
+### Method 2: Manual Installation
 
 ```bash
 cd ComfyUI/custom_nodes
 git clone https://github.com/MushroomFleet/ComfyUI-Variationator.git
-# Restart ComfyUI - nodes will appear under "Prompt Orchestration" category
 ```
 
-For detailed installation instructions, see [INSTALLATION.md](INSTALLATION.md).
+Restart ComfyUI. All nodes will appear under **"Prompt Orchestration"** category.
 
-For ComfyUI-specific usage guide, see [README_COMFYUI.md](README_COMFYUI.md).
+---
 
-### Python API Usage
+## 🚀 Quick Start
 
-```bash
-# The core engine can also be used standalone
-python prompt_orchestrator.py  # Run demo
+### Your First Variation
+
+1. Add a text node with your base prompt: `"Sports car on highway"`
+2. Add **Lighting Modifier (Single)** node from Prompt Orchestration
+3. Set `modifier_id` to `7` (Golden Hour)
+4. Connect and run
+
+**Result:** `"Sports car on highway, golden hour, warm low-angle side-light, clear sky"`
+
+### Common Use Cases
+
+**Day/Night Cycle**
+```
+Use: Batch Variation Generator
+Input: "Modern building"
+Custom IDs: "1,7,11,18" (Sunrise, Golden Hour, Night, Blue Hour Wet)
+Output: 4 time-of-day variations
 ```
 
-### Basic Usage (Python API)
-
-```python
-from prompt_orchestrator import PromptOrchestrator
-
-orchestrator = PromptOrchestrator()
-
-# Apply a lighting modifier
-base = "Sports car on coastal highway"
-golden_hour = orchestrator.apply_lighting_modifier(base, 7)
-print(golden_hour)
-# → "Sports car on coastal highway, golden hour, warm low-angle side-light, clear sky"
-
-# Apply style transformation
-cyberpunk = orchestrator.apply_style_transformation(base, "cyberpunk")
-print(cyberpunk)
-# → "Transform to cyberpunk aesthetic with neon lights... Base scene: Sports car..."
-
-# Smart variation with natural language
-result = orchestrator.smart_variation(base, "make it a wet night scene")
-print(result)
+**Style Exploration**
+```
+Use: Style Transform
+Input: "Vintage motorcycle"
+Styles: cyberpunk, noir, impressionist
+Output: Same subject in different artistic styles
 ```
 
-### Command Line Interface
+**Multi-Dimensional Scene**
+```
+Stack: Lighting #7 → Location #14 → Mood #13 → Camera #12
+Creates: Complex, layered scene with professional look
+```
 
-```bash
-# Single modifier
-python cli.py --prompt "Luxury sedan in urban setting" --modifier 7
-
-# All DRY modifiers
-python cli.py --prompt "Modern architecture" --category dry --output results.json
-
-# Style transformation
-python cli.py --prompt "Vintage motorcycle" --style noir
-
-# Preset collection
-python cli.py --prompt "Product photography" --preset commercial
-
-# Batch process from file
-python cli.py --input-file prompts.txt --category all --output batch.csv
-
-# Smart variation
-python cli.py --prompt "Car on street" --smart "golden hour with warm lighting"
+**Random Discovery**
+```
+Use: Random Modifier
+Input: "City street"
+Seed: 12345
+Output: Reproducible random lighting variation
 ```
 
 ---
 
-## Lighting Modifiers Reference
+## 📖 Documentation
 
-### DRY Category (1-16): Universal, Clear Conditions
+### Comprehensive Guides
 
-| ID | Description |
-|----|-------------|
-| 1  | sunrise, car-friendly side-light, clear sky |
-| 2  | early morning, subtle back-light along the road axis, clear sky |
-| 3  | late morning, high-sun hard light for crisp body lines, clear sky |
-| 4  | midday, crisp hard sunlight, clear sky |
-| 5  | early afternoon, gentle side-light, clear sky |
-| 6  | late afternoon, long shadow geometry, clear sky |
-| 7  | golden hour, warm low-angle side-light, clear sky |
-| 8  | sunset, soft rim-lit edges, clear sky |
-| 9  | twilight, residual glow, clear sky |
-| 10 | blue hour, deep clear sky |
-| 11 | night, clear sky with clean highlights |
-| 12 | moonlit night, clear sky |
-| 13 | early morning, three-quarter back-light, clear sky |
-| 14 | late afternoon, subtle back-light along the road axis, clear sky |
-| 15 | evening, car-friendly side-light, clear sky |
-| 16 | dawn, clean low-haze air, clear sky |
+- **[QUICKSTART.md](QUICKSTART.md)** - Get started in 5 minutes
+- **[NODE_REFERENCE.md](NODE_REFERENCE.md)** - Complete guide to all 18 nodes
+- **[MODIFIER_REFERENCE.md](MODIFIER_REFERENCE.md)** - All 220 modifiers documented
 
-### WET Category (17-20): Low-Light, Wet Conditions
+### Quick References
 
-| ID | Description |
-|----|-------------|
-| 17 | predawn blue hour, wet road, subtle back-light along the road axis |
-| 18 | blue hour, wet road, car-friendly side-light |
-| 19 | twilight, wet road, residual glow, clear sky |
-| 20 | night, wet street, clear sky (buildings visible → warm interior lights glowing) |
+**Most Popular Modifiers:**
+- Lighting #7 - Golden Hour (warm, dramatic)
+- Lighting #18 - Blue Hour Wet (moody, reflections)
+- Seasonal #12 - Mid Autumn (rich colors)
+- Weather #10 - Steady Rain (atmospheric)
+- Mood #13 - Luxurious Elegance (premium)
+
+**Preset Collections:**
+- `key_moments` - Portfolio-ready dramatic shots
+- `commercial` - Professional product photography
+- `artistic` - Creative exploration with styles
+- `full_day_cycle` - Complete 24-hour progression
+- `wet_night` - Dramatic low-light scenes
 
 ---
 
-## Style Templates
+## 🎨 Examples
 
-Built-in style transformations:
+### Example 1: Product Photography
 
-- **pop_art_1960s** - Bright colors, bold graphics, commercial aesthetics
-- **bauhaus** - Geometric forms, primary colors, modernist principles
-- **art_deco** - Geometric patterns, luxurious details, streamlined forms
-- **cyberpunk** - Neon lights, high-tech elements, dystopian atmosphere
-- **minimalist** - Clean lines, negative space, essential elements only
-- **impressionist** - Visible brushstrokes, emphasis on light
-- **noir** - Dramatic shadows, high contrast, moody atmosphere
-- **futuristic** - Sleek forms, advanced materials, sci-fi elements
-- **vintage** - Retro colors, grain, nostalgic atmosphere
-- **brutalist** - Raw concrete, geometric forms, bold structure
+```
+Base: "Luxury watch on pedestal"
+Nodes: Preset Collection (preset="commercial")
 
-*Custom styles can be added using free-form descriptions.*
-
----
-
-## API Documentation
-
-### PromptOrchestrator Class
-
-#### Core Methods
-
-**`apply_lighting_modifier(base_prompt, modifier_id, preserve_base=True)`**
-```python
-result = orchestrator.apply_lighting_modifier(
-    "Modern building exterior", 
-    modifier_id=7,  # Golden hour
-    preserve_base=True  # Append vs replace
-)
+Outputs:
+→ Late morning, high-sun hard light
+→ Midday, crisp hard sunlight  
+→ Golden hour, warm low-angle
+→ Night, clean highlights
 ```
 
-**`apply_style_transformation(base_prompt, style, maintain_composition=True)`**
-```python
-result = orchestrator.apply_style_transformation(
-    "Vintage car in garage",
-    style="cyberpunk",
-    maintain_composition=True
-)
+### Example 2: Artistic Variations
+
+```
+Base: "Mountain landscape"
+Pipeline: Lighting #7 → Seasonal #12 → Style "cyberpunk"
+
+Output: Mountain landscape with golden hour lighting,
+        autumn colors, transformed to cyberpunk aesthetic
+        with neon and high-tech elements
 ```
 
-**`generate_variation_batch(base_prompt, modifier_ids=None, include_styles=None)`**
-```python
-variations = orchestrator.generate_variation_batch(
-    "Sports car on highway",
-    modifier_ids=[1, 7, 18],  # Specific modifiers
-    include_styles=["noir", "cyberpunk"]
-)
-# Returns list of dicts with keys: id, type, category, description, prompt
+### Example 3: Batch Testing
+
+```
+Base: "Portrait subject"
+Batch: All lighting modifiers (category="all")
+
+Outputs 20 variations: Sunrise through Night,
+                        perfect for A/B testing
 ```
 
-**`smart_variation(base_prompt, intent)`**
-```python
-result = orchestrator.smart_variation(
-    "Car on street",
-    intent="make it golden hour with dramatic lighting"
-)
+### Example 4: Smart Natural Language
+
 ```
+Base: "Street scene"
+Smart Variation: "make it golden hour wet road cyberpunk style"
 
-#### Utility Methods
-
-**`get_modifiers_by_category(category: ModifierCategory)`**
-```python
-from prompt_orchestrator import ModifierCategory
-
-dry_mods = orchestrator.get_modifiers_by_category(ModifierCategory.DRY)
-wet_mods = orchestrator.get_modifiers_by_category(ModifierCategory.WET)
-```
-
-**`get_modifiers_by_tags(tags: List[str])`**
-```python
-night_mods = orchestrator.get_modifiers_by_tags(["night", "moonlit"])
-```
-
-**`export_variations(variations, format="txt")`**
-```python
-output = orchestrator.export_variations(variations, format="json")
-print(output)
+Output: Automatically applies multiple appropriate modifiers
+        based on natural language intent
 ```
 
 ---
 
-### BatchProcessor Class
+## 🔧 Technical Details
 
-#### Methods
+### Architecture
 
-**`process_single_prompt(base_prompt, config)`**
-```python
-from batch_processor import BatchProcessor
-
-processor = BatchProcessor(output_dir="my_prompts")
-
-config = {
-    "lighting_ids": "all",  # or [1,7,18] or "dry" or "wet"
-    "styles": ["cyberpunk", "noir"],
-    "export_format": "json"
-}
-
-variations = processor.process_single_prompt("Base prompt here", config)
+```
+ComfyUI-Variationator/
+├── __init__.py              # Main loader
+├── nodes/                   # 18 custom nodes
+│   ├── lighting_node.py
+│   ├── seasonal_node.py
+│   ├── [9 more modifier nodes]
+│   ├── style_node.py
+│   ├── batch_node.py
+│   └── utility_nodes.py
+├── modifiers/              # 220 modifier definitions
+│   ├── lighting_modifiers.py
+│   ├── seasonal_modifiers.py
+│   └── [9 more modifier types]
+└── core/                   # Orchestration engine
+    ├── orchestrator.py
+    ├── modifiers.py
+    └── singleton.py
 ```
 
-**`process_multiple_prompts(prompts, config, output_filename)`**
-```python
-prompts = [
-    "Sports car on highway",
-    "Modern building exterior",
-    "Product photography setup"
-]
+### Node Categories
 
-output_path = processor.process_multiple_prompts(
-    prompts=prompts,
-    config=config,
-    output_filename="batch_output"
-)
-```
+All 18 nodes appear in ComfyUI under **"Prompt Orchestration"**:
 
-**`create_preset_collection(base_prompt, preset)`**
-```python
-# Available presets:
-# - "full_day_cycle": All DRY modifiers
-# - "wet_night": All WET modifiers  
-# - "key_moments": Selected dramatic moments
-# - "commercial": Best for commercial photography
-# - "artistic": Artistic lighting + style variations
+**Single Modifiers:**
+- Lighting Modifier (Single)
+- Seasonal Modifier (Single)
+- Location Modifier (Single)
+- Weather Modifier (Single)
+- Mood Modifier (Single)
+- Camera Modifier (Single)
+- Color Grading (Single)
+- Action Modifier (Single)
+- Era Modifier (Single)
+- Detail Modifier (Single)
+- Composition (Single)
 
-variations = processor.create_preset_collection(
-    "Product shot", 
-    preset="commercial"
-)
-```
+**Style & Effects:**
+- Style Transform
+- Multi-Style Layer
 
-**`generate_comparison_set(base_prompt, modifier_pairs)`**
-```python
-comparisons = processor.generate_comparison_set(
-    "Architecture shot",
-    modifier_pairs=[
-        (4, 7),   # Midday vs Golden Hour
-        (11, 18)  # Night dry vs Night wet
-    ]
-)
-```
+**Batch Generation:**
+- Batch Variation Generator
+- Preset Collection
+
+**Utilities:**
+- Modifier Info
+- Prompt Combiner
+- Random Modifier
+- Smart Variation (NLP)
+
+### Modifier System
+
+**DRY/WET Categorization** (Lighting, Seasonal, Weather):
+- **DRY**: Clear conditions, universal use, bright
+- **WET**: Low-light, wet surfaces, reflections, dramatic
+
+**Tags System:**
+Every modifier has searchable tags for filtering and discovery.
 
 ---
 
-## Use Cases & Examples
+## 💡 Tips & Best Practices
 
-### 1. Automotive Photography Variations
+### ✅ Do's
 
-```python
-orchestrator = PromptOrchestrator()
+- **Start Simple**: Use 1-2 modifiers initially
+- **Stack Wisely**: Combine 2-4 modifiers for coherent results
+- **Use Presets**: Try preset collections for proven combinations
+- **Preserve Base**: Keep `preserve_base=True` in most cases
+- **Explore Dimensions**: Try modifiers from different dimensions together
 
-base = "Luxury sports car on mountain road, dramatic landscape"
+### ❌ Don'ts
 
-# Generate complete day cycle
-variations = orchestrator.generate_variation_batch(
-    base, 
-    modifier_ids=list(range(1, 17))  # All DRY modifiers
-)
-
-# Add wet night variations for drama
-wet_variations = orchestrator.generate_variation_batch(
-    base,
-    modifier_ids=[17, 18, 19, 20]
-)
-```
-
-### 2. Product Photography Set
-
-```python
-processor = BatchProcessor()
-
-products = [
-    "Smartwatch on minimal white surface",
-    "Luxury perfume bottle with reflections",
-    "Designer sunglasses, clean background"
-]
-
-# Use commercial preset for all
-for product in products:
-    vars = processor.create_preset_collection(product, "commercial")
-    # vars contains optimal lighting for product shots
-```
-
-### 3. Architectural Visualization
-
-```python
-base = "Modern glass office building, urban context"
-
-# Morning through evening progression
-morning_to_evening = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-
-variations = orchestrator.generate_variation_batch(
-    base,
-    modifier_ids=morning_to_evening
-)
-
-# Add style variations
-style_vars = orchestrator.generate_variation_batch(
-    base,
-    modifier_ids=[7],  # Just golden hour
-    include_styles=["brutalist", "minimalist", "futuristic"]
-)
-```
-
-### 4. Batch Processing from File
-
-Create `prompts.txt`:
-```
-Sports car on coastal highway
-Modern architecture, glass facade
-Vintage motorcycle in garage
-Product photography, minimal setup
-```
-
-Then process:
-```bash
-python cli.py --input-file prompts.txt --category all --output results.csv
-```
-
-### 5. Smart Variation Examples
-
-```python
-base = "Car parked on city street"
-
-# Natural language variations
-variants = [
-    orchestrator.smart_variation(base, "make it golden hour"),
-    orchestrator.smart_variation(base, "convert to wet night scene"),
-    orchestrator.smart_variation(base, "cyberpunk style"),
-    orchestrator.smart_variation(base, "morning sunrise lighting")
-]
-```
+- **Over-Modify**: Don't stack 10+ modifiers (prompts become chaotic)
+- **Ignore DRY/WET**: These categories create contrast - use both!
+- **Skip Documentation**: Check Modifier Info node or references
+- **Forget Seeds**: Use Random Modifier seed for reproducible results
 
 ---
 
-## Advanced Features
+## 🔬 Advanced Usage
 
-### Custom Pipelines
+### Combining Dimensions
 
-Create custom transformation sequences:
+Create rich, complex scenes by stacking modifiers from different dimensions:
 
-```python
-def add_fog(prompt):
-    return f"{prompt}, atmospheric fog, reduced visibility"
-
-def add_motion_blur(prompt):
-    return f"{prompt}, motion blur effect, dynamic"
-
-# Apply custom pipeline
-result = orchestrator.create_custom_pipeline(
-    "Sports car on track",
-    transformations=[
-        lambda p: orchestrator.apply_lighting_modifier(p, 7),
-        add_fog,
-        add_motion_blur
-    ]
-)
+```
+Lighting + Seasonal + Weather + Mood + Camera
+    =
+Professional, atmospheric, technically precise prompts
 ```
 
-### Filtering and Querying
+### Custom Workflows
 
-```python
-# Get all night modifiers
-night_mods = orchestrator.get_modifiers_by_tags(["night"])
+1. **Parallel Variations** - One base, multiple dimension paths
+2. **Sequential Refinement** - Progressive enhancement through nodes
+3. **A/B Testing** - Batch generator for comparison sets
+4. **Random Exploration** - Seed-based discovery workflows
 
-# Get all side-light modifiers
-side_light = orchestrator.get_modifiers_by_tags(["side-light"])
+### Node Chaining
 
-# Combine multiple tags
-dramatic = orchestrator.get_modifiers_by_tags(["golden-hour", "sunset", "blue-hour"])
-```
-
-### Comparison Sets for A/B Testing
-
-```python
-processor = BatchProcessor()
-
-# Generate comparison pairs
-comparisons = processor.generate_comparison_set(
-    "Product on pedestal",
-    modifier_pairs=[
-        (3, 7),   # Hard light vs Golden hour
-        (4, 11),  # Midday vs Night
-        (7, 18)   # Golden hour dry vs Blue hour wet
-    ]
-)
-
-# Each comparison contains variant_a and variant_b with full prompts
-```
+All nodes output STRING type, making them fully compatible with:
+- Standard ComfyUI text/prompt nodes
+- Other custom prompt manipulation nodes
+- Save/load text operations
+- Any STRING input in your workflow
 
 ---
 
-## CLI Command Reference
+## 📊 Use Case Matrix
 
-### List Commands
-```bash
-# List all modifiers
-python cli.py --list-modifiers
-
-# List all styles
-python cli.py --list-styles
-```
-
-### Single Prompt Commands
-```bash
-# Apply specific modifier
-python cli.py -p "Your prompt here" -m 7
-
-# Apply category
-python cli.py -p "Your prompt" -c dry
-
-# Apply multiple specific modifiers
-python cli.py -p "Your prompt" --modifiers 1,7,18
-
-# Apply style
-python cli.py -p "Your prompt" -s cyberpunk
-
-# Use preset
-python cli.py -p "Your prompt" --preset key_moments
-
-# Smart variation
-python cli.py -p "Your prompt" --smart "make it golden hour"
-```
-
-### Batch Commands
-```bash
-# Process file with all modifiers
-python cli.py -i prompts.txt -c all -o results.json
-
-# Process file with DRY only
-python cli.py -i prompts.txt -c dry -f csv -o dry_only.csv
-
-# Process with preset
-python cli.py -i prompts.txt --preset commercial -o commercial.txt
-```
-
-### Output Options
-```bash
-# Print to stdout
-python cli.py -p "Prompt" -m 7 --print-only
-
-# Save to specific file
-python cli.py -p "Prompt" -c all -o my_results.json
-
-# Choose format explicitly
-python cli.py -p "Prompt" -c all -f csv -o output.csv
-```
+| Use Case | Recommended Nodes | Typical Output Count |
+|----------|------------------|---------------------|
+| Product Photography | Preset Collection ("commercial") | 4-6 variations |
+| Artistic Portfolio | Batch + Style Transform | 10+ variations |
+| Time-of-Day Study | Batch ("all" or "custom") | 4-20 variations |
+| Style Exploration | Multi-Style Layer | 1-3 variations |
+| Quick Experimentation | Smart Variation (NLP) | 1 variation |
+| Random Discovery | Random Modifier | 1 variation (repeatable) |
+| Professional Workflow | Single Modifiers (stacked) | 1 precise variation |
 
 ---
 
-## Export Formats
+## 🐛 Troubleshooting
 
-### JSON Format
-```json
-[
-  {
-    "base_prompt": "Sports car on highway",
-    "variations": [
-      {
-        "id": "lighting_7",
-        "type": "lighting",
-        "category": "dry",
-        "description": "golden hour, warm low-angle side-light, clear sky",
-        "prompt": "Sports car on highway, golden hour, warm low-angle side-light, clear sky"
-      }
-    ]
-  }
-]
-```
+**Q: Prompts too long?**
+- Use `preserve_base=False` on some modifiers
+- Apply fewer modifiers
+- Focus on essential dimensions only
 
-### CSV Format
-```csv
-base_prompt,variation_id,type,category,description,prompt
-"Sports car","lighting_7","lighting","dry","golden hour...","Sports car, golden hour..."
-```
+**Q: Variations look similar?**
+- Mix DRY and WET categories
+- Combine modifiers from different dimensions
+- Add Era or Style transforms for uniqueness
 
-### TXT Format
-```
-BASE PROMPT: Sports car on highway
-================================================================================
+**Q: Can't find right modifier?**
+- Use Modifier Info node to browse
+- Check MODIFIER_REFERENCE.md
+- Try Smart Variation with natural language
 
-[lighting_7] LIGHTING - dry
-Description: golden hour, warm low-angle side-light, clear sky
-Prompt: Sports car on highway, golden hour, warm low-angle side-light, clear sky
---------------------------------------------------------------------------------
-```
+**Q: Random node gives same result?**
+- Change the seed value
+- Verify category selection (all/dry/wet)
+
+**Q: Smart Variation not working?**
+- Use specific keywords from modifier descriptions
+- Try simpler, more direct language
+- Combine multiple recognized terms
 
 ---
 
-## Best Practices
+## 🗺️ Roadmap
 
-### 1. Choose the Right Modifier Category
+### Current Version: 2.0.0
 
-- **DRY modifiers (1-16)**: Universal, work with any subject
-- **WET modifiers (17-20)**: Dramatic, best for urban/street scenes with reflections
+**Implemented:**
+- ✅ 11 variation dimensions
+- ✅ 220 pre-defined modifiers
+- ✅ 18 custom ComfyUI nodes
+- ✅ Batch processing capabilities
+- ✅ Style transformation system
+- ✅ Natural language support
+- ✅ Comprehensive documentation
 
-### 2. Layering Transformations
+### Future Considerations
 
-```python
-# Good: Layer lighting + style
-base = orchestrator.apply_lighting_modifier("Base prompt", 7)
-final = orchestrator.apply_style_transformation(base, "cyberpunk", maintain_composition=False)
-
-# Better: Use batch generation
-variations = orchestrator.generate_variation_batch(
-    "Base prompt",
-    modifier_ids=[7],
-    include_styles=["cyberpunk"]
-)
-```
-
-### 3. Preset Selection
-
-- **Commercial**: Product shots, crisp lighting (modifiers 3, 4, 7, 11)
-- **Key Moments**: Portfolios, dramatic variety (1, 7, 8, 10, 18, 20)
-- **Full Day Cycle**: Time-lapse visualization (all DRY modifiers)
-- **Artistic**: Creative projects (golden hour + styles)
-
-### 4. Batch Processing Efficiency
-
-```python
-# Efficient: Process all prompts with same config
-processor.process_multiple_prompts(
-    prompts=large_prompt_list,
-    config=single_config,
-    output_filename="bulk_output"
-)
-
-# Less efficient: Loop with individual processing
-```
+- Additional modifier dimensions
+- User-defined custom modifiers
+- Workflow templates
+- Enhanced NLP capabilities
+- Community modifier sharing
 
 ---
 
-## Contributing & Customization
+## 🤝 Contributing
 
-### Adding Custom Modifiers
+We welcome contributions! Areas where you can help:
 
-```python
-from prompt_orchestrator import LightingModifier, ModifierCategory
+- **New Modifiers**: Propose additions to any dimension
+- **Documentation**: Improve guides and examples
+- **Bug Reports**: File issues with details
+- **Workflow Examples**: Share your creative workflows
+- **Feature Requests**: Suggest new capabilities
 
-custom_mod = LightingModifier(
-    id=21,
-    description="stormy weather, dramatic dark clouds, side-light",
-    category=ModifierCategory.DRY,
-    tags=["storm", "dramatic", "weather"]
-)
-
-orchestrator.modifiers[21] = custom_mod
-```
-
-### Adding Custom Styles
-
-```python
-orchestrator.custom_style_templates["my_style"] = \
-    "custom aesthetic with specific characteristics"
-
-# Use it
-result = orchestrator.apply_style_transformation(base, "my_style")
-```
+Please file issues or pull requests on GitHub.
 
 ---
 
-## Performance Notes
+## 📄 License
 
-- **In-memory processing**: All operations are fast, no external API calls
-- **Batch operations**: Optimized for processing hundreds of prompts
-- **No dependencies**: Uses only Python standard library
+MIT License - Free for commercial and personal use.
 
----
-
-## Troubleshooting
-
-**Q: My prompts are too long**
-```python
-# Use preserve_base=False to replace instead of append
-result = orchestrator.apply_lighting_modifier(base, 7, preserve_base=False)
-```
-
-**Q: I need specific lighting combinations**
-```python
-# Create custom pipeline
-def custom_combo(p):
-    # Your custom logic
-    return modified_prompt
-
-result = orchestrator.create_custom_pipeline(base, [custom_combo, ...])
-```
-
-**Q: Smart variation not working as expected**
-```python
-# Smart variation uses keyword matching - be specific
-# Good: "make it golden hour with warm side light"
-# Less good: "make it nice"
-```
+See [LICENSE](LICENSE) file for full details.
 
 ---
 
-## ComfyUI Integration
+## 🙏 Support
 
-This package provides 9 custom nodes for ComfyUI:
-1. **Lighting Modifier (Single)** - Apply precise lighting to prompts
-2. **Batch Variation Generator** - Generate multiple variations at once
-3. **Style Transform** - Apply artistic styles
-4. **Smart Variation (NLP)** - Natural language prompt modification
-5. **Preset Collection** - Optimized modifier sets
-6. **Modifier Info** - Display modifier information
-7. **Prompt Combiner** - Merge text inputs
-8. **Random Modifier** - Apply random modifiers with seed control
-9. **Multi-Style Layer** - Layer multiple styles
+If you find Variationator helpful:
 
-See [README_COMFYUI.md](README_COMFYUI.md) for detailed ComfyUI usage.
+- ⭐ Star the repository
+- 🐛 Report bugs via GitHub Issues
+- 💡 Share your workflows and creations
+- 📢 Spread the word in the ComfyUI community
+
+**Donations:**
+
+[![Ko-Fi](https://cdn.ko-fi.com/cdn/kofi3.png?v=3)](https://ko-fi.com/driftjohnson)
 
 ---
-
-## License
-
-MIT License - Free for commercial and personal use
-
-## Support
-
-For issues or feature requests, please open an issue on GitHub:
-https://github.com/MushroomFleet/ComfyUI-Variationator
-
----
-
-## Version History
-
-- **v1.0.0** - Initial release with 20 modifiers, style system, batch processing, CLI, and 9 ComfyUI nodes
-
----
-
-## Citation
-
-https://github.com/MushroomFleet/ComfyUI-Variationator
 
 ## 📚 Citation
 
 ### Academic Citation
 
-If you use this codebase in your research or project, please cite:
+If you use this in research or projects, please cite:
 
 ```bibtex
 @software{comfyui_variationator,
-  title = {ComfyUI Variationator: automating image prompt variations},
-  author = {[Drift Johnson]},
+  title = {ComfyUI Variationator: Multi-Dimensional Prompt Variation System},
+  author = {Drift Johnson},
   year = {2025},
   url = {https://github.com/MushroomFleet/ComfyUI-Variationator},
-  version = {1.0.0}
+  version = {2.0.0}
 }
 ```
 
-### Donate:
+---
 
+## 🔗 Links
 
-[![Ko-Fi](https://cdn.ko-fi.com/cdn/kofi3.png?v=3)](https://ko-fi.com/driftjohnson)
+- **GitHub**: https://github.com/MushroomFleet/ComfyUI-Variationator
+- **Documentation**: See QUICKSTART.md, NODE_REFERENCE.md, MODIFIER_REFERENCE.md
+- **Issues**: https://github.com/MushroomFleet/ComfyUI-Variationator/issues
+- **ComfyUI**: https://github.com/comfyanonymous/ComfyUI
+
+---
+
+## 📈 Version History
+
+### Version 2.0.0 (Current)
+- Complete system redesign with 11 dimensions
+- 220 modifiers (up from 20)
+- 18 nodes (up from 9)
+- Added: Seasonal, Location, Weather, Mood, Camera, Color Grading, Action, Era, Detail, Composition dimensions
+- Enhanced: Style system with multi-style layering
+- Added: Smart Variation (NLP) for natural language
+- Added: Random Modifier with seed control
+- Comprehensive documentation overhaul
+
+### Version 1.0.0
+- Initial release
+- 20 lighting modifiers
+- 9 basic nodes
+- Style transformation system
+
+---
+
+**Ready to transform your prompts? Install Variationator and start creating!**
+
+For detailed guides, see:
+- [Quick Start Guide](QUICKSTART.md) - Get started in 5 minutes
+- [Node Reference](NODE_REFERENCE.md) - Complete node documentation
+- [Modifier Reference](MODIFIER_REFERENCE.md) - All 220 modifiers detailed
+
+---
+
+*Created with ❤️ by Drift Johnson for the ComfyUI community*
