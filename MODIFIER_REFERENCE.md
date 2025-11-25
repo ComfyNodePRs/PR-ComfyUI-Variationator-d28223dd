@@ -1,6 +1,6 @@
 # Variationator Modifier Reference
 
-**Complete reference for all 220 modifiers across 11 variation dimensions**
+**Complete reference for all 240 modifiers across 12 variation dimensions**
 
 Version 2.0.0
 
@@ -8,7 +8,7 @@ Version 2.0.0
 
 ## Overview
 
-The Variationator system provides 220 pre-defined modifiers organized into 11 distinct variation dimensions. Each dimension contains 20 carefully crafted modifiers that can be applied to your prompts to create diverse, controlled variations.
+The Variationator system provides 240 pre-defined modifiers organized into 12 distinct variation dimensions. Each dimension contains 20 carefully crafted modifiers that can be applied to your prompts to create diverse, controlled variations.
 
 **Navigation:**
 - [Lighting Modifiers](#1-lighting-modifiers) - Time of day and lighting conditions
@@ -22,6 +22,7 @@ The Variationator system provides 220 pre-defined modifiers organized into 11 di
 - [Era Modifiers](#9-era-modifiers) - Time periods and historical contexts
 - [Detail Modifiers](#10-detail-modifiers) - Detail levels and focus control
 - [Composition Modifiers](#11-composition-modifiers) - Framing and compositional techniques
+- [Distance Modifiers](#12-distance-modifiers) - Subject proximity and spatial relationships
 
 ---
 
@@ -528,6 +529,52 @@ The Variationator system provides 220 pre-defined modifiers organized into 11 di
 | 18 | juxtaposition, contrasting elements, tension creation | juxtaposition, contrast, tension |
 | 19 | repeating elements, rhythmic pattern, visual echo | repeating, rhythmic, echo |
 | 20 | breaking the rules, intentional violation, artistic rebellion | breaking-rules, intentional, rebellion |
+
+---
+
+## 12. Distance Modifiers
+
+**20 modifiers for subject proximity and spatial relationships**
+
+### Proximity Ranges (1-5) - Extreme Close to Personal
+
+| ID | Description | Tags |
+|----|-------------|------|
+| 1 | extreme macro proximity, millimeters away, texture detail dominant, abstract patterns visible | macro, extreme-close, texture, detail, abstract |
+| 2 | intimate close distance, centimeters away, personal space, detail emphasis, direct engagement | intimate, close, personal-space, detail, direct |
+| 3 | personal distance, within arm's reach, direct interaction range, immediate connection | personal, arm-reach, interaction, immediate |
+| 4 | social distance, conversational range, subject with immediate context visible | social, conversational, immediate-context |
+| 5 | casual proximity, comfortable viewing distance, subject with near environment shown | casual, comfortable, near-environment, viewing |
+
+### Mid-Range Distances (6-10) - Subject Contextual
+
+| ID | Description | Tags |
+|----|-------------|------|
+| 6 | portrait distance, classic framing, subject dominant, minimal background, focused presence | portrait, classic, subject-dominant, focused |
+| 7 | environmental portrait distance, subject with meaningful surroundings, contextual storytelling | environmental, portrait, surroundings, storytelling |
+| 8 | contextual medium distance, balanced composition, subject and environment equal weight | contextual, medium, balanced, equal-weight |
+| 9 | scene participant distance, subject as part of larger scene, integrated composition | scene-participant, integrated, larger-scene |
+| 10 | wide contextual distance, subject in full environmental context, spatial relationships clear | wide, contextual, environmental, spatial |
+
+### Long Distances (11-15) - Environmental Emphasis
+
+| ID | Description | Tags |
+|----|-------------|------|
+| 11 | distant subject perspective, subject small but identifiable, environment dominates composition | distant, small-subject, environment-dominant |
+| 12 | environmental scale distance, vast space emphasized, subject shows scale relationship | environmental-scale, vast, scale-relationship |
+| 13 | landscape integration distance, subject integrated into landscape, harmonious placement | landscape, integration, harmonious, placement |
+| 14 | atmospheric distance perspective, distance creates depth, layered composition, aerial perspective | atmospheric, depth, layered, aerial-perspective |
+| 15 | remote perspective, extreme distance, subject tiny, grand scope, epic scale | remote, extreme-distance, tiny-subject, grand-scope, epic |
+
+### Vertical Position Variations (16-20) - Height/Elevation Based
+
+| ID | Description | Tags |
+|----|-------------|------|
+| 16 | ground level proximity, camera at ground height, low intimate perspective, immersive viewpoint | ground-level, low, intimate, immersive |
+| 17 | waist-height engagement, mid-level perspective, natural interaction height, human-scale viewpoint | waist-height, mid-level, natural, human-scale |
+| 18 | elevated overview position, raised perspective, looking down, contextual spatial view | elevated, overview, raised, looking-down |
+| 19 | high aerial perspective, significantly elevated viewpoint, bird's eye context, geographic layout | aerial, high, birds-eye, geographic |
+| 20 | extreme altitude perspective, drone height, vast geographic scope, subject in landscape context | extreme-altitude, drone, vast-scope, geographic-context |
 
 ---
 

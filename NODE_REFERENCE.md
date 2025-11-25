@@ -1,6 +1,6 @@
 # Variationator Node Reference
 
-**Complete guide to all 18 ComfyUI nodes**
+**Complete guide to all 19 ComfyUI nodes**
 
 Version 2.0.0
 
@@ -8,9 +8,9 @@ Version 2.0.0
 
 ## Overview
 
-The Variationator system provides 18 custom nodes for ComfyUI, organized into four categories:
+The Variationator system provides 19 custom nodes for ComfyUI, organized into four categories:
 
-- **11 Single Modifier Nodes** - One for each variation dimension
+- **12 Single Modifier Nodes** - One for each variation dimension
 - **2 Style Nodes** - Style transformation and multi-style layering
 - **2 Batch Nodes** - Generate multiple variations for batch processing
 - **4 Utility Nodes** - Helper nodes for workflows
@@ -33,20 +33,21 @@ All nodes appear in ComfyUI under the **"Prompt Orchestration"** category.
 9. [Era Modifier](#9-era-modifier-single)
 10. [Detail Modifier](#10-detail-modifier-single)
 11. [Composition](#11-composition-single)
+12. [Distance Modifier](#12-distance-modifier-single)
 
 ### Style Nodes
-12. [Style Transform](#12-style-transform)
-13. [Multi-Style Layer](#13-multi-style-layer)
+13. [Style Transform](#13-style-transform)
+14. [Multi-Style Layer](#14-multi-style-layer)
 
 ### Batch Nodes
-14. [Batch Variation Generator](#14-batch-variation-generator)
-15. [Preset Collection](#15-preset-collection)
+15. [Batch Variation Generator](#15-batch-variation-generator)
+16. [Preset Collection](#16-preset-collection)
 
 ### Utility Nodes
-16. [Modifier Info](#16-modifier-info)
-17. [Prompt Combiner](#17-prompt-combiner)
-18. [Random Modifier](#18-random-modifier)
-19. [Smart Variation (NLP)](#19-smart-variation-nlp)
+17. [Modifier Info](#17-modifier-info)
+18. [Prompt Combiner](#18-prompt-combiner)
+19. [Random Modifier](#19-random-modifier)
+20. [Smart Variation (NLP)](#20-smart-variation-nlp)
 
 ---
 
@@ -349,9 +350,38 @@ Output: "Product shot, rule of thirds, balanced placement, classic composition"
 
 ---
 
+### 12. Distance Modifier (Single)
+
+Apply spatial relationship and proximity modifiers for exploring different distances and vertical positions.
+
+**Inputs:**
+- `text` (STRING, multiline) - Your base prompt
+- `modifier_id` (INT, 1-20) - Distance modifier ID
+- `preserve_base` (BOOLEAN) - Append or replace
+
+**Outputs:**
+- `modified_prompt` (STRING) - Prompt with distance modifier
+
+**Example:**
+```
+Input: "Portrait of a person"
+Modifier ID: 7 (Medium portrait distance)
+Output: "Portrait of a person, medium portrait distance, waist to head framing, conversational proximity"
+```
+
+**Distance Categories:**
+- Proximity Ranges: 1-5 (Extreme macro to Casual proximity)
+- Mid-Range Distances: 6-10 (Portrait to Wide contextual)
+- Long Distances: 11-15 (Distant to Remote perspective)
+- Vertical Position Variations: 16-20 (Ground level to Extreme altitude)
+
+**Note:** Distance complements the Camera dimension - Camera focuses on technical photography aspects (angles, lenses), while Distance explores spatial relationships and proximity to enhance subject focus through varied perspectives.
+
+---
+
 ## Style Nodes
 
-### 12. Style Transform
+### 13. Style Transform
 
 Apply artistic style transformations with built-in templates or custom styles.
 
@@ -385,7 +415,7 @@ Output: "Transform to cyberpunk aesthetic with neon lights, high-tech elements, 
 
 ---
 
-### 13. Multi-Style Layer
+### 14. Multi-Style Layer
 
 Apply multiple styles sequentially for layered transformations.
 
@@ -412,7 +442,7 @@ Output: Successive application of noir then cyberpunk transformations
 
 ## Batch Nodes
 
-### 14. Batch Variation Generator
+### 15. Batch Variation Generator
 
 Generate multiple prompt variations from a single base prompt. Outputs up to 10 variations.
 
@@ -449,7 +479,7 @@ Outputs:
 
 ---
 
-### 15. Preset Collection
+### 16. Preset Collection
 
 Apply optimized preset collections for common use cases.
 
@@ -481,14 +511,14 @@ Apply optimized preset collections for common use cases.
 ```
 Input: "Luxury watch"
 Preset: "commercial"
-Outputs: 4-6 optimized variations for product photography
+Outputs: 4-6 optimized variations for product photography"
 ```
 
 ---
 
 ## Utility Nodes
 
-### 16. Modifier Info
+### 17. Modifier Info
 
 Display information about a specific modifier for reference.
 
@@ -516,7 +546,7 @@ Outputs:
 
 ---
 
-### 17. Prompt Combiner
+### 18. Prompt Combiner
 
 Combine multiple text inputs with custom separator.
 
@@ -524,7 +554,7 @@ Combine multiple text inputs with custom separator.
 - `text_1` (STRING, required) - First text segment
 - `text_2` (STRING, optional) - Second text segment
 - `text_3` (STRING, optional) - Third text segment
-- `text_4` (STRING, optional) - Fourth text segment
+-text_4` (STRING, optional) - Fourth text segment
 - `separator` (STRING) - Text to join with (default: ", ")
 
 **Outputs:**
@@ -546,7 +576,7 @@ Output: "Sports car, on highway, at sunset"
 
 ---
 
-### 18. Random Modifier
+### 19. Random Modifier
 
 Apply a random lighting modifier with seed control for reproducibility.
 
@@ -576,7 +606,7 @@ Outputs:
 
 ---
 
-### 19. Smart Variation (NLP)
+### 20. Smart Variation (NLP)
 
 Natural language prompt modification using intent keywords.
 
@@ -739,7 +769,7 @@ All nodes accept STRING input, compatible with:
 
 | Node | Inputs | Outputs | Primary Use |
 |------|--------|---------|-------------|
-| **Single Modifiers** (11 nodes) | text, modifier_id, preserve_base | modified_prompt | Apply single modifier from any dimension |
+| **Single Modifiers** (12 nodes) | text, modifier_id, preserve_base | modified_prompt | Apply single modifier from any dimension |
 | **Style Transform** | text, style, maintain_composition | styled_prompt | Apply artistic styles |
 | **Multi-Style** | text, style_1/2/3 | multi_styled_prompt | Layer multiple styles |
 | **Batch Variation** | text, category, custom_ids | var_1 to var_10 | Generate multiple variations |
@@ -751,7 +781,7 @@ All nodes accept STRING input, compatible with:
 
 ---
 
-**Total Nodes: 18**
+**Total Nodes: 19**
 
 For complete modifier details, see [MODIFIER_REFERENCE.md](MODIFIER_REFERENCE.md)
 

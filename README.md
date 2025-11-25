@@ -5,7 +5,7 @@
 [![Version](https://img.shields.io/badge/version-2.0.0-blue.svg)](https://github.com/MushroomFleet/ComfyUI-Variationator)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-Transform your prompts across 11 variation dimensions with 220 pre-defined modifiers and 18 custom ComfyUI nodes.
+Transform your prompts across 12 variation dimensions with 240 pre-defined modifiers and 19 custom ComfyUI nodes.
 
 ---
 
@@ -13,8 +13,8 @@ Transform your prompts across 11 variation dimensions with 220 pre-defined modif
 
 Variationator is a comprehensive prompt orchestration system for ComfyUI that enables you to create controlled, diverse variations of your prompts across multiple dimensions:
 
-- 🎨 **220 Pre-defined Modifiers** - Expertly crafted variations across 11 dimensions
-- 🔧 **18 Custom Nodes** - From single modifiers to batch generation
+- 🎨 **240 Pre-defined Modifiers** - Expertly crafted variations across 12 dimensions
+- 🔧 **19 Custom Nodes** - From single modifiers to batch generation
 - 🚀 **Zero Dependencies** - Works immediately after installation
 - 📚 **Fully Documented** - Complete reference for all modifiers and nodes
 
@@ -22,9 +22,9 @@ Variationator is a comprehensive prompt orchestration system for ComfyUI that en
 
 ## ✨ Key Features
 
-### 11 Variation Dimensions
+### 12 Variation Dimensions
 
-Each dimension contains 20 carefully designed modifiers (20 × 11 = 220 total):
+Each dimension contains 20 carefully designed modifiers (20 × 12 = 240 total):
 
 | Dimension | Description | Modifiers |
 |-----------|-------------|-----------|
@@ -39,8 +39,9 @@ Each dimension contains 20 carefully designed modifiers (20 × 11 = 220 total):
 | **Era** | Time periods and historical contexts | 1920s-1990s, Modern, Futuristic, Steampunk |
 | **Detail** | Detail levels and focus control | Ultra-detailed, Soft, Minimalist, Photorealistic |
 | **Composition** | Framing and compositional techniques | Rule of thirds, Symmetry, Negative space |
+| **Distance** | Spatial relationships and proximity | Macro, Portrait distance, Aerial view, Vertical positions |
 
-### 18 ComfyUI Nodes
+### 19 ComfyUI Nodes
 
 **Single Modifier Nodes (11)** - One for each dimension
 - Apply precise modifiers with ID control (1-20)

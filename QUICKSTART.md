@@ -8,11 +8,11 @@ Version 2.0.0
 
 ## What is Variationator?
 
-Variationator is a powerful ComfyUI custom node pack that helps you create diverse prompt variations across 11 different dimensions:
+Variationator is a powerful ComfyUI custom node pack that helps you create diverse prompt variations across 12 different dimensions:
 
-🎨 **220 Pre-defined Modifiers** across Lighting, Seasonal, Location, Weather, Mood, Camera, Color Grading, Action, Era, Detail, and Composition
+🎨 **240 Pre-defined Modifiers** across Lighting, Seasonal, Location, Weather, Mood, Camera, Color Grading, Action, Era, Detail, Composition, and Distance
 
-🔧 **18 Custom Nodes** for precise control or batch generation
+🔧 **19 Custom Nodes** for precise control or batch generation
 
 🚀 **Zero Setup** - Just install and start using
 
@@ -149,7 +149,7 @@ Modifiers are pre-written prompt fragments that add specific characteristics:
 - **Seasonal #12:** `"mid autumn, peak foliage colors, amber lighting"`
 - **Weather #10:** `"steady rain, wet surfaces, rainfall atmosphere"`
 
-### The 11 Dimensions
+### The 12 Dimensions
 
 | Dimension | What It Controls | Example Modifiers |
 |-----------|------------------|-------------------|
@@ -164,6 +164,7 @@ Modifiers are pre-written prompt fragments that add specific characteristics:
 | **Era** | Time period | 1980s, Cyberpunk future, Steampunk |
 | **Detail** | Detail level and focus | Ultra-detailed, Soft focus, Minimalist |
 | **Composition** | Framing technique | Rule of thirds, Symmetrical, Negative space |
+| **Distance** | Spatial relationships & proximity | Macro, Portrait distance, Aerial view |
 
 ### DRY vs WET
 
@@ -176,11 +177,11 @@ Some dimensions (Lighting, Seasonal, Weather) have **DRY/WET categorization**:
 
 ## Node Categories
 
-### 1. Single Modifier Nodes (11 nodes)
+### 1. Single Modifier Nodes (12 nodes)
 
 **Use when:** You want precise control over one aspect
 
-**Available:** Lighting, Seasonal, Location, Weather, Mood, Camera, Color Grading, Action, Era, Detail, Composition
+**Available:** Lighting, Seasonal, Location, Weather, Mood, Camera, Color Grading, Action, Era, Detail, Composition, Distance
 
 **Each has:**
 - `text` input - Your base prompt
@@ -364,7 +365,7 @@ Style Transform ("random") → Artistic style
 ## Learning Resources
 
 ### In This Package
-- **MODIFIER_REFERENCE.md** - All 220 modifiers documented
+- **MODIFIER_REFERENCE.md** - All 240 modifiers documented
 - **NODE_REFERENCE.md** - Complete node guide with examples
 - **README.md** - Project overview and features
 
@@ -446,7 +447,7 @@ A: Each dimension controls a different aspect: Lighting=time, Weather=conditions
 **Q: Can I use modifiers from different dimensions together?**
 A: Yes! That's the power of the system. Combine Lighting + Weather + Mood + Camera for rich scenes.
 
-**Q: Do I need to use all 11 dimensions?**
+**Q: Do I need to use all 12 dimensions?**
 A: No. Use only what your scene needs. Even 1-2 dimensions create great variations.
 
 **Q: What's the best way to learn?**
