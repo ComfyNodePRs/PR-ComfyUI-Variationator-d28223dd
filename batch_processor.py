@@ -6,7 +6,8 @@ Automates generation of multiple prompt variations from input templates
 import json
 from pathlib import Path
 from typing import List, Dict, Optional
-from prompt_orchestrator import PromptOrchestrator, ModifierCategory
+from core.orchestrator import PromptOrchestrator
+from core.modifiers import ModifierCategory
 
 
 class BatchProcessor:

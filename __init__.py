@@ -1,22 +1,51 @@
 """
 Prompt Orchestration System - ComfyUI Custom Nodes
-Integration package for advanced prompt manipulation in ComfyUI workflows
+Advanced prompt manipulation system with 220+ modifiers across 11 variation dimensions
 """
 
-from .prompt_orchestration_nodes import NODE_CLASS_MAPPINGS, NODE_DISPLAY_NAME_MAPPINGS
+import sys
+import traceback
+from pathlib import Path
 
+# Setup
+current_dir = Path(__file__).parent
+log_file = current_dir / "debug_node_load.log"
+
+# Simple debug function - no logging framework
+def debug_log(msg):
+    with open(log_file, 'a', encoding='utf-8') as f:
+        f.write(f"{msg}\n")
+    print(f"[PromptOrch] {msg}")
+
+# Clear previous log
+with open(log_file, 'w', encoding='utf-8') as f:
+    f.write("=== Prompt Orchestration Node Loading ===\n")
+
+# Add current directory to path for imports
+if str(current_dir) not in sys.path:
+    sys.path.insert(0, str(current_dir))
+
+# Import nodes
+NODE_CLASS_MAPPINGS = {}
+NODE_DISPLAY_NAME_MAPPINGS = {}
+
+try:
+    debug_log("Importing from local nodes module...")
+    from .nodes import NODE_CLASS_MAPPINGS, NODE_DISPLAY_NAME_MAPPINGS
+    debug_log(f"SUCCESS: Found {len(NODE_CLASS_MAPPINGS)} nodes")
+    
+    # List the nodes
+    for name in NODE_CLASS_MAPPINGS.keys():
+        debug_log(f"  - {name}")
+    
+except Exception as e:
+    debug_log(f"FAILED: {type(e).__name__}: {e}")
+    debug_log(traceback.format_exc())
+
+# Export for ComfyUI
 __all__ = ['NODE_CLASS_MAPPINGS', 'NODE_DISPLAY_NAME_MAPPINGS']
 
 # Version info
-__version__ = "1.0.0"
-__author__ = "Prompt Orchestration System"
-__description__ = "Advanced prompt manipulation with 20 lighting modifiers and unlimited style transformations"
+__version__ = "2.0.0"
 
-# Print loading confirmation
-print(f"\n{'='*80}")
-print(f"Prompt Orchestration Nodes v{__version__} loaded successfully!")
-print(f"  - 9 custom nodes available")
-print(f"  - 20 lighting modifiers (DRY/WET categories)")
-print(f"  - 10+ built-in style templates")
-print(f"  - Category: 'Prompt Orchestration'")
-print(f"{'='*80}\n")
+debug_log(f"=== Loading complete: {len(NODE_CLASS_MAPPINGS)} nodes ===")
