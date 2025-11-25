@@ -17,5 +17,6 @@ __all__ = [
     'action_modifiers',
     'era_modifiers',
     'detail_modifiers',
-    'composition_modifiers'
+    'composition_modifiers',
+    'distance_modifiers'
 ]

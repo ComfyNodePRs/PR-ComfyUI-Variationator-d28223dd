@@ -27,6 +27,7 @@ class PromptOrchestrator:
         from modifiers.era_modifiers import get_era_modifiers
         from modifiers.detail_modifiers import get_detail_modifiers
         from modifiers.composition_modifiers import get_composition_modifiers
+        from modifiers.distance_modifiers import get_distance_modifiers
         
         # Store as instance variables (not properties)
         self.modifiers = {m.id: m for m in get_lighting_modifiers()}
@@ -40,6 +41,7 @@ class PromptOrchestrator:
         self.era_modifiers = {m.id: m for m in get_era_modifiers()}
         self.detail_modifiers = {m.id: m for m in get_detail_modifiers()}
         self.composition_modifiers = {m.id: m for m in get_composition_modifiers()}
+        self.distance_modifiers = {m.id: m for m in get_distance_modifiers()}
         self.custom_style_templates = self._load_style_templates()
     
     def _load_style_templates(self) -> Dict[str, str]:
@@ -203,6 +205,19 @@ class PromptOrchestrator:
             return f"{base_prompt}, {modifier.description}"
         else:
             return f"{base_prompt}, {modifier.description}"  # No keyword stripping for composition
+    
+    def apply_distance_modifier(self, base_prompt: str, modifier_id: int, 
+                               preserve_base: bool = True) -> str:
+        """Apply a distance modifier to a base prompt"""
+        if modifier_id not in self.distance_modifiers:
+            raise ValueError(f"Invalid modifier_id: {modifier_id}. Must be 1-20.")
+        
+        modifier = self.distance_modifiers[modifier_id]
+        
+        if preserve_base:
+            return f"{base_prompt}, {modifier.description}"
+        else:
+            return f"{base_prompt}, {modifier.description}"  # No keyword stripping for distance
     
     def _strip_lighting_keywords(self, prompt: str) -> str:
         """Remove common lighting/time-of-day keywords from prompt"""

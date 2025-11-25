@@ -102,3 +102,11 @@ class CompositionModifier:
     id: int
     description: str
     tags: List[str]
+
+
+@dataclass
+class DistanceModifier:
+    """Represents a distance/proximity modifier"""
+    id: int
+    description: str
+    tags: List[str]

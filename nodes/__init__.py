@@ -14,6 +14,7 @@ from .action_node import PromptActionModifierNode
 from .era_node import PromptEraModifierNode
 from .detail_node import PromptDetailModifierNode
 from .composition_node import PromptCompositionNode
+from .distance_node import PromptDistanceModifierNode
 from .style_node import PromptStyleTransformNode, PromptMultiStyleNode
 from .batch_node import PromptBatchVariationNode, PromptPresetCollectionNode
 from .utility_nodes import (
@@ -38,6 +39,7 @@ NODE_CLASS_MAPPINGS = {
     "PromptEraModifier": PromptEraModifierNode,
     "PromptDetailModifier": PromptDetailModifierNode,
     "PromptComposition": PromptCompositionNode,
+    "PromptDistanceModifier": PromptDistanceModifierNode,
     
     # Style nodes
     "PromptStyleTransform": PromptStyleTransformNode,
@@ -68,6 +70,7 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "PromptEraModifier": "Era Modifier (Single)",
     "PromptDetailModifier": "Detail Modifier (Single)",
     "PromptComposition": "Composition (Single)",
+    "PromptDistanceModifier": "Distance Modifier (Single)",
     
     # Style nodes
     "PromptStyleTransform": "Style Transform",
